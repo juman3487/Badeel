@@ -1,199 +1,218 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Badeel | بديل</title>
-<style>
-*{box-sizing:border-box}
-body{
- margin:0;
- font-family:Arial,sans-serif;
- background:#f8f7f3;
- color:#243b35;
-}
-header{
- padding:22px 8%;
- display:flex;
- justify-content:space-between;
- align-items:center;
- background:white;
- border-bottom:1px solid #e9e9e3;
-}
-.logo{font-size:27px;font-weight:bold;color:#315c4c}
-.logo span{color:#c58b62}
-nav{color:#53675d;font-size:14px}
-.hero{
- text-align:center;
- padding:75px 20px 45px;
-}
-.tag{
- color:#a87955;
- font-size:13px;
- letter-spacing:2px;
-}
-h1{font-size:48px;margin:17px 0}
-h1 span{color:#56816a}
-.hero p{
- color:#738078;
- font-size:17px;
- line-height:1.9;
- max-width:550px;
- margin:0 auto;
-}
-.search-area{
- max-width:650px;
- margin:35px auto;
- padding:0 15px;
-}
-.search-box{
- display:flex;
- background:white;
- border:1px solid #e0e5dd;
- border-radius:14px;
- padding:8px;
- box-shadow:0 8px 30px #263b3510;
-}
-input,select{
- border:0;
- outline:none;
- background:transparent;
- padding:14px;
- font-size:15px;
- color:#243b35;
- min-width:0;
-}
-input{flex:1}
-select{width:100%;cursor:pointer}
-.search-box button{
- background:#315c4c;
- color:white;
- border:0;
- border-radius:10px;
- padding:13px 24px;
- cursor:pointer;
- font-size:15px;
-}
-.dropdown{
- background:white;
- border:1px solid #e0e5dd;
- border-radius:12px;
- margin-top:12px;
- padding:12px;
- text-align:right;
-}
-.dropdown label{font-size:13px;color:#718078}
-.info{
- max-width:650px;
- margin:25px auto;
- padding:25px;
- background:white;
- border:1px solid #e6e9e2;
- border-radius:16px;
- display:none;
-}
-.info h2{margin-top:0}
-.status{
- display:inline-block;
- background:#fff3df;
- color:#946c32;
- padding:7px 12px;
- border-radius:20px;
- font-size:12px;
-}
-.info p{line-height:1.9;color:#65756c}
-.alternative{
- background:#f3f6f1;
- border-radius:12px;
- padding:15px;
- margin-top:15px;
-}
-footer{
- text-align:center;
- padding:35px 15px;
- color:#829087;
- font-size:13px;
-}
-@media(max-width:600px){
- header{padding:18px 5%}
- h1{font-size:36px}
- .hero{padding-top:55px}
- .search-box{flex-wrap:wrap}
- .search-box input{width:100%;flex-basis:100%}
- .search-box button{width:100%}
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Badeel | بديل</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Arial, sans-serif; background: #f8f7f3; color: #243b35; }
+    header { padding: 22px 8%; display: flex; justify-content: space-between; align-items: center; background: white; border-bottom: 1px solid #e9e9e3; }
+    .logo { font-size: 27px; font-weight: bold; color: #315c4c; }
+    .logo span { color: #c58b62; }
+    nav { color: #53675d; font-size: 14px; }
+    .hero { text-align: center; padding: 75px 20px 35px; }
+    .tag { color: #a87955; font-size: 13px; letter-spacing: 2px; }
+    h1 { font-size: 48px; margin: 17px 0; }
+    h1 span { color: #56816a; }
+    .hero p { color: #738078; font-size: 17px; line-height: 1.9; max-width: 600px; margin: 0 auto; }
+    .search-area { max-width: 650px; margin: 25px auto; padding: 0 15px; }
+    .search-box { display: flex; gap: 8px; background: white; border: 1px solid #e0e5dd; border-radius: 14px; padding: 8px; box-shadow: 0 8px 30px #263b3510; }
+    input, select { border: 0; outline: none; background: transparent; padding: 14px; font-size: 15px; color: #243b35; min-width: 0; }
+    input { flex: 1; }
+    select { width: 100%; cursor: pointer; }
+    button { background: #315c4c; color: white; border: 0; border-radius: 10px; padding: 13px 24px; cursor: pointer; font-size: 15px; }
+    button:hover { background: #244b3c; }
+    .dropdown { background: white; border: 1px solid #e0e5dd; border-radius: 12px; margin-top: 12px; padding: 12px; text-align: right; }
+    .dropdown label { font-size: 13px; color: #718078; }
+    .info { max-width: 620px; margin: 25px auto; padding: 25px; background: white; border: 1px solid #e6e9e2; border-radius: 16px; }
+    .info[hidden] { display: none; }
+    .info h2 { margin-top: 0; }
+    .status { display: inline-block; padding: 7px 12px; border-radius: 20px; font-size: 13px; background: #fff3df; color: #805c24; }
+    .status.boycott { background: #fde9e7; color: #9b3028; }
+    .status.not-boycott { background: #e8f4e9; color: #28643a; }
+    .info p { line-height: 1.9; color: #65756c; }
+    .alternative { background: #f3f6f1; border-radius: 12px; padding: 15px; margin-top: 15px; }
+    .source { overflow-wrap: anywhere; }
+    .source a { color: #315c4c; }
+    .notice { max-width: 620px; margin: 15px auto; padding: 0 20px; color: #718078; font-size: 13px; line-height: 1.8; text-align: center; }
+    footer { text-align: center; padding: 35px 15px; color: #829087; font-size: 13px; }
+    @media (max-width: 600px) {
+      header { padding: 18px 5%; }
+      h1 { font-size: 36px; }
+      .hero { padding-top: 55px; }
+      .search-box { flex-wrap: wrap; }
+      .search-box input, .search-box button { width: 100%; flex-basis: 100%; }
+    }
+  </style>
 </head>
 <body>
+  <header>
+    <div class="logo">Badeel<span>.</span></div>
+    <nav>اختيارات واعية، وبدائل أسهل</nav>
+  </header>
 
-<header>
- <div class="logo">Badeel<span>.</span></div>
- <nav>اختيارات واعية، وبدائل أسهل</nav>
-</header>
+  <main>
+    <section class="hero">
+      <div class="tag">A BETTER WAY TO CHOOSE</div>
+      <h1>ابحث عن <span>بديلك</span></h1>
+      <p>ابحث عن منتج لمعرفة المعلومات المتوفرة عنه، واطّلع على المصادر قبل اتخاذ قرارك.</p>
+    </section>
 
-<section class="hero">
- <div class="tag">A BETTER WAY TO CHOOSE</div>
- <h1>ابحث عن <span>بديلك</span></h1>
- <p>
-   مش بس تعرف شو المنتجات المدرجة على قوائم المقاطعة،
-   اكتشف البدائل واتخذ قراراتك الشرائية بوعي.
- </p>
-</section>
+    <section class="search-area" aria-label="البحث عن المنتجات">
+      <form class="search-box" id="search-form" role="search">
+        <input id="search" list="brands" placeholder="اكتب اسم المنتج أو البراند..." aria-label="اسم المنتج أو العلامة التجارية" autocomplete="off">
+        <datalist id="brands"></datalist>
+        <button type="submit">ابحث</button>
+      </form>
+      <div class="dropdown">
+        <label for="choices">أو اختار من المنتجات المضافة:</label>
+        <select id="choices">
+          <option value="">اختر منتجاً</option>
+        </select>
+      </div>
+    </section>
 
-<div class="search-area">
- <div class="search-box">
-  <input id="search" list="brands"
-   placeholder="اكتب اسم المنتج أو البراند..."
-   oninput="findProduct()">
-  <datalist id="brands"></datalist>
-  <button onclick="findProduct()">ابحث</button>
- </div>
+    <section class="info" id="result" aria-live="polite" hidden></section>
+    <p class="notice">المعلومات تظهر فقط للمنتجات الموجودة في قاعدة البيانات. إذا لم نجد المنتج، فهذا لا يعني أنه مدرج أو غير مدرج؛ تحقق من مصادر موثوقة. يتم تحديث البيانات يدوياً حالياً.</p>
+  </main>
 
- <div class="dropdown">
-  <label for="choices">أو اختار من القائمة:</label>
-  <select id="choices" onchange="selectProduct()">
-   <option value="">اختر منتجاً</option>
-  </select>
- </div>
-</div>
+  <footer>Badeel © 2026 — اختيارات أكثر وعياً</footer>
 
-<div class="info" id="result"></div>
+  <script>
+    // Add verified product records here. Never label a product as boycotted
+    // without a reliable source and a clear reason. Empty source = unverified.
+    const products = [
+      {
+        name: "Lay's",
+        aliases: ["lays", "ليز", "لايز"],
+        status: "unverified",
+        reason: "لا توجد لدينا حالياً معلومات موثقة كافية عن هذا المنتج.",
+        alternative: "لم تتم إضافة بديل موثّق بعد.",
+        sourceName: "",
+        sourceUrl: ""
+      }
+    ];
 
-<footer>
- Badeel © 2026 — اختيارات أكثر وعياً
-</footer>
+    const searchInput = document.getElementById("search");
+    const choices = document.getElementById("choices");
+    const brands = document.getElementById("brands");
+    const result = document.getElementById("result");
 
-<script>
-const products = [
- {
-  name:"Lay's",
-  status:"لم يتم التحقق من الإدراج بعد",
-  reason:"لم تتم إضافة مصدر موثوق لهذا المنتج حتى الآن.",
-  alternative:"لم تتم إضافة بديل موثّق بعد."
- }
-];
+    function normalize(value) {
+      return value.toLocaleLowerCase().normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[’']/g, "")
+        .trim();
+    }
 
-const choices = document.getElementById("choices");
-const brands = document.getElementById("brands");
+    function addTextElement(parent, tag, text, className) {
+      const element = document.createElement(tag);
+      element.textContent = text;
+      if (className) element.className = className;
+      parent.appendChild(element);
+      return element;
+    }
 
-products.forEach(product=>{
- let option=document.createElement("option");
- option.value=product.name;
- option.textContent=product.name;
- choices.appendChild(option);
+    function statusLabel(status) {
+      if (status === "boycott") return { text: "مدرج وفق المصدر المذكور", className: "boycott" };
+      if (status === "not-boycott") return { text: "لا يوجد إدراج موثق لدينا", className: "not-boycott" };
+      return { text: "غير موثّق لدينا", className: "" };
+    }
 
- let item=document.createElement("option");
- item.value=product.name;
- brands.appendChild(item);
-});
+    function showProduct(product) {
+      result.replaceChildren();
+      result.hidden = false;
+      addTextElement(result, "h2", product.name);
+      const label = statusLabel(product.status);
+      addTextElement(result, "span", label.text, `status ${label.className}`.trim());
+      addTextElement(result, "p", `سبب الحالة: ${product.reason}`);
 
-function showProduct(product){
- const result=document.getElementById("result");
- result.style.display="block";
- result.innerHTML=`
-  <h2>${product.name}</h2>
-  <span class="status">${product.status}</span>
-  <p><strong>سبب الإدراج:</strong><br>${product.reason}</p>
-  <div class="alternative">
-   <strong>البديل المقترح:</strong>
-   <p>${product.alternative}</p>
+      const alternative = document.createElement("div");
+      alternative.className = "alternative";
+      addTextElement(alternative, "strong", "البديل المقترح:");
+      addTextElement(alternative, "p", product.alternative || "لم تتم إضافة بديل موثّق بعد.");
+      result.appendChild(alternative);
+
+      if (product.sourceUrl) {
+        const source = document.createElement("p");
+        source.className = "source";
+        source.append("المصدر: ");
+        const link = document.createElement("a");
+        link.href = product.sourceUrl;
+        link.textContent = product.sourceName || product.sourceUrl;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        source.appendChild(link);
+        result.appendChild(source);
+      } else {
+        addTextElement(result, "p", "المصدر: لم تتم إضافة مصدر موثوق بعد.", "source");
+      }
+    }
+
+    function findProduct(query) {
+      const normalizedQuery = normalize(query);
+      if (!normalizedQuery) return null;
+      return products.find((product) =>
+        [product.name, ...(product.aliases || [])].some((term) =>
+          normalize(term).includes(normalizedQuery) || normalizedQuery.includes(normalize(term))
+        )
+      ) || null;
+    }
+
+    function search() {
+      const query = searchInput.value.trim();
+      if (!query) {
+        result.hidden = true;
+        result.replaceChildren();
+        choices.value = "";
+        return;
+      }
+
+      const product = findProduct(query);
+      if (product) {
+        choices.value = product.name;
+        showProduct(product);
+      } else {
+        choices.value = "";
+        result.replaceChildren();
+        result.hidden = false;
+        addTextElement(result, "h2", "لم نعثر على المنتج في قاعدة بياناتنا");
+        addTextElement(result, "p", "هذا لا يعني أن المنتج مقاطَع أو غير مقاطَع. لم تتم إضافة معلومات موثوقة عنه بعد.");
+      }
+    }
+
+    products.forEach((product) => {
+      const option = document.createElement("option");
+      option.value = product.name;
+      option.textContent = product.name;
+      choices.appendChild(option);
+
+      [product.name, ...(product.aliases || [])].forEach((term) => {
+        const suggestion = document.createElement("option");
+        suggestion.value = term;
+        brands.appendChild(suggestion);
+      });
+    });
+
+    document.getElementById("search-form").addEventListener("submit", (event) => {
+      event.preventDefault();
+      search();
+    });
+
+    searchInput.addEventListener("input", search);
+
+    choices.addEventListener("change", () => {
+      const product = products.find((item) => item.name === choices.value);
+      if (product) {
+        searchInput.value = product.name;
+        showProduct(product);
+      } else {
+        result.hidden = true;
+        result.replaceChildren();
+        searchInput.value = "";
+      }
+    });
+  </script>
+</body>
+</html>
