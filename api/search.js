@@ -179,6 +179,25 @@ async function searchWikidata(query) {
   });
 }
 
+function normalizeText(value) {
+  return value.toLocaleLowerCase()
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
+    .trim();
+}
+
+function findBoycottEvidence(query, results) {
+  const normalizedQuery = normalizeText(query);
+  if (!normalizedQuery) return [];
+
+  return results.filter((item) => {
+    const text = normalizeText(`${item.title} ${item.description}`);
+    return ` ${text} `.includes(` ${normalizedQuery} `)
+      && /\bboycott(?:s|ed|ing)?\b/i.test(text);
+  });
+}
+
 module.exports = async function handler(request, response) {
   response.setHeader("Cache-Control", "no-store");
   response.setHeader("X-Content-Type-Options", "nosniff");
@@ -207,8 +226,18 @@ module.exports = async function handler(request, response) {
     .filter((outcome) => outcome.status === "fulfilled")
     .flatMap((outcome) => outcome.value)
     .slice(0, 10);
+  const boycottEvidence = boycott.status === "fulfilled"
+    ? findBoycottEvidence(query, boycott.value)
+    : [];
   const data = {
-    boycott: toSection(boycott),
+    boycott: {
+      results: boycottEvidence,
+      status: boycott.status === "rejected" ? "unknown"
+        : boycottEvidence.length ? "reports_found" : "no_reports_found",
+      ...(boycott.status === "rejected"
+        ? { error: "تعذر الحصول على نتائج لهذا القسم حالياً." }
+        : {})
+    },
     company: companyResults.length
       ? { results: companyResults }
       : { results: [], error: "تعذر الحصول على نتائج لهذا القسم حالياً." },
